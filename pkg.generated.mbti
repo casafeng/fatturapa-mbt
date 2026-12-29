@@ -1,0 +1,129 @@
+// Generated file, DON'T EDIT IT
+package "casafeng/fatturapa"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitlang/core/json",
+}
+
+// Values
+pub fn check(String, today? : String) -> Array[Issue]
+
+pub fn check_bytes(BytesView, today? : String) -> Array[Issue]
+
+pub fn decode(BytesView) -> String?
+
+pub fn is_codice_fiscale(String) -> Bool
+
+pub fn is_partita_iva(String) -> Bool
+
+pub fn is_rejected(Array[Issue]) -> Bool
+
+pub fn parse_xml(String) -> Node raise XmlError
+
+pub fn read(String) -> Array[Invoice] raise ReadError
+
+pub let schema_version : String
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub suberror ReadError {
+  ReadError(String)
+}
+
+#derive(Eq, @debug.Debug)
+pub suberror XmlError {
+  XmlError(line~ : Int32, reason~ : String)
+}
+
+// Types and methods
+type Decimal
+pub fn Decimal::abs(Self) -> Self
+pub fn Decimal::from_int(Int32) -> Self
+pub fn Decimal::is_zero(Self) -> Bool
+pub fn Decimal::parse(String) -> Self?
+pub fn Decimal::percent(Self) -> Self
+pub fn Decimal::round(Self, Int32) -> Self
+pub fn Decimal::to_string(Self) -> String
+pub impl Add for Decimal
+pub impl Compare for Decimal
+pub impl Eq for Decimal
+pub impl Mul for Decimal
+pub impl Neg for Decimal
+pub impl Show for Decimal
+pub impl Sub for Decimal
+
+pub struct Invoice {
+  kind : String
+  number : String
+  date : String
+  currency : String
+  seller : Party
+  buyer : Party
+  taxes : Array[Tax]
+  total : Decimal
+  payments : Array[Payment]
+  node : Node
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Issue {
+  code : String
+  severity : Severity
+  path : String
+  line : Int32
+  english : String
+  italian : String
+}
+pub fn Issue::to_text(Self, language? : Language) -> String
+pub impl @json.ToJson for Issue
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Language {
+  English
+  Italian
+}
+
+pub struct Node {
+  name : String
+  ns : String
+  attributes : Map[String, String]
+  children : Array[Node]
+  mut path : String
+  mut text : String
+  line : Int32
+}
+pub fn Node::all(Self, String) -> Array[Self]
+pub fn Node::amount(Self, String) -> Decimal?
+pub fn Node::at(Self, String) -> Self?
+pub fn Node::value(Self, String) -> String?
+
+pub struct Party {
+  name : String
+  vat_number : String?
+  fiscal_code : String?
+}
+
+pub struct Payment {
+  mode : String
+  amount : Decimal
+  due_date : String?
+  iban : String?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum Severity {
+  Error
+  Warning
+}
+
+pub struct Tax {
+  rate : Decimal
+  nature : String?
+  taxable : Decimal
+  tax : Decimal
+}
+
+// Type aliases
+
+// Traits
