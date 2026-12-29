@@ -113,4 +113,4 @@ Apache-2.0. Not affiliated with Agenzia delle Entrate.
 ## Use of AI
 
 The code, tests and documentation were written with Claude, an AI model by
-Anthropic, under the direction of the author.
+Anthropic.
