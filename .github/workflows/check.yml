@@ -1,0 +1,32 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MoonBit
+        uses: moonbit-community/setup-moonbit@04293a8a813bfd4b6c2fce22701b52ae1050d100
+      - run: moon version --all
+      - run: moon check --target all --deny-warn
+      - name: Formatting and public interface are up to date
+        run: |
+          moon fmt
+          moon info
+          git diff --exit-code
+      - run: moon build --target native
+      - run: moon test --target all
+      - name: Examples
+        run: |
+          moon run examples/overdue
+          moon run --target native cmd/fatturapa -- testdata/good.xml
+          ! moon run --target native cmd/fatturapa -- testdata/broken.xml
